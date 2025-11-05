@@ -22,16 +22,17 @@ const OnBoardingSlider = () => {
   }, [illustrations.length]);
 
   return (
-    <div className="flex bg-primary flex-col justify-between  px-4 sm:px-6 py-6 sm:py-8 md:py-12">
+    <div className="flex bg-primary flex-col justify-between h-screen px-4 sm:px-6 py-6 sm:py-8 md:py-12">
       {/* Logo and Brand */}
-      <div className="flex items-center gap-2 mb-4 sm:mb-6 flex-shrink-0">
+      <div className="flex items-center gap-3 mb-4 sm:mb-6 flex-shrink-0">
         <Image 
-          src="/bank.svg" 
+          src="/fintrack-logo.svg" 
           alt="FinTrack Logo" 
-          width={40} 
-          height={40}
+          width={48} 
+          height={48}
+          className="drop-shadow-lg"
         />
-        <span className="text-2xl font-bold text-white">FinTrack!</span>
+        <span className="text-3xl font-bold text-white tracking-tight">FinTrack</span>
       </div>
 
       {/* Illustration Slider */}
@@ -45,14 +46,16 @@ const OnBoardingSlider = () => {
             transition={{ duration: 0.5 }}
             className="absolute inset-0 flex items-center justify-center"
           >
-            <Image
-              src={illustrations[activeSlide]}
-              alt={`Onboarding illustration ${activeSlide + 1}`}
-              fill
-              className="object-contain"
-              sizes="(max-width: 400px) 80vw, (max-width: 500px) 70vw, (max-width: 600px) 60vw, 600px"
-              priority
-            />
+            <div className="relative w-full h-full max-w-sm md:max-w-md lg:max-w-lg mx-auto">
+              <Image
+                src={illustrations[activeSlide]}
+                alt={`Onboarding illustration ${activeSlide + 1}`}
+                fill
+                className="object-contain"
+                sizes="(max-width: 640px) 90vw, (max-width: 768px) 70vw, (max-width: 1024px) 50vw, 400px"
+                priority
+              />
+            </div>
           </motion.div>
         </AnimatePresence>
       </motion.div>

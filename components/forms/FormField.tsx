@@ -1,17 +1,18 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {Field, FieldLabel, FieldDescription, FieldError} from "@/components/ui/field";
 import {Input} from "@/components/ui/input";
 import {Select, SelectTrigger, SelectValue, SelectContent, SelectItem} from "@/components/ui/select";
 import {SelectItemType} from "@/lib/types/common";
 import {Checkbox} from "@/components/ui/checkbox";
 import {cn} from "@/lib/utils";
+import { UseFormRegister, FieldErrors } from "react-hook-form";
+import { Mail, Lock, User, Eye, EyeOff } from "lucide-react";
 
 interface FormFieldProps {
     label: string;
     inputId: string;
     description?: string;
-    placeholder?: string;
-    error?: string;
+
     required?: boolean;
     isSelect?: boolean;
     isCheckBox?: boolean;
@@ -20,9 +21,26 @@ interface FormFieldProps {
     selectItems?: SelectItemType[];
     orientation?: "vertical" | "horizontal" | "responsive";
     className?: string;
+    register?: UseFormRegister<any>;
+    fieldErrors?: FieldErrors;
+    placeholder?: string;
 }
 
-const FormField = ({label,inputId,description,error,required, isSelect, placeholder, selectItems, isPassword, isEmail, orientation, isCheckBox,className}:FormFieldProps) => {
+
+const FormField = ({label,inputId,description,required, isSelect, placeholder, selectItems, isPassword, isEmail, orientation, isCheckBox,className, register, fieldErrors}:FormFieldProps) => {
+  const fieldError = fieldErrors?.[inputId]?.message as string | undefined;
+  const [showPassword, setShowPassword] = useState(false);
+  
+  // Determine which icon to show
+  const getIcon = () => {
+    if (isPassword) return Lock;
+    if (isEmail || inputId === "email") return Mail;
+    if (inputId === "username") return User;
+    return null;
+  };
+  
+  const Icon = getIcon();
+  
   return (
       <Field className={cn("", className)} orientation={orientation || "vertical"} >
           { !isCheckBox &&<FieldLabel htmlFor={inputId}>{label}</FieldLabel>}
@@ -42,10 +60,53 @@ const FormField = ({label,inputId,description,error,required, isSelect, placehol
           }
           { isCheckBox &&<FieldLabel htmlFor={inputId}>{label}</FieldLabel>}
           {
-              !isSelect && !isCheckBox &&    <Input id={inputId} autoComplete="off" aria-invalid placeholder={placeholder} required={required}  type={isPassword? "password" : isEmail? "email":"text"} />
+              !isSelect && !isCheckBox && (
+                <div className="relative">
+                  {register ? 
+                    <Input 
+                      id={inputId} 
+                      autoComplete="off" 
+                      aria-invalid={!!fieldError}
+                      placeholder={placeholder} 
+                      type={isPassword ? (showPassword ? "text" : "password") : isEmail ? "email" : "text"}
+                      className={cn(Icon && "pr-20")}
+                      {...register(inputId)}
+                    />
+                  : 
+                    <Input 
+                      id={inputId} 
+                      autoComplete="off" 
+                      aria-invalid={!!fieldError}
+                      placeholder={placeholder} 
+                      required={required}  
+                      type={isPassword ? (showPassword ? "text" : "password") : isEmail ? "email" : "text"}
+                      className={cn(Icon && "pr-20")}
+                    />
+                  }
+                  {Icon && (
+                    <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
+                      <Icon className="h-4 w-4 text-muted-foreground" />
+                      {isPassword && (
+                        <button
+                          type="button"
+                          onClick={() => setShowPassword(!showPassword)}
+                          className="text-muted-foreground hover:text-foreground transition-colors"
+                          aria-label={showPassword ? "Hide password" : "Show password"}
+                        >
+                          {showPassword ? (
+                            <EyeOff className="h-4 w-4" />
+                          ) : (
+                            <Eye className="h-4 w-4" />
+                          )}
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )
           }
           <FieldDescription>{description}</FieldDescription>
-          <FieldError>{error}</FieldError>
+          {fieldError && <FieldError>{fieldError}</FieldError>}
       </Field>
   );
 };

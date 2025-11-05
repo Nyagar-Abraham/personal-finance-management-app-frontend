@@ -1,0 +1,19 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle with Gradient -->
+  <circle cx="20" cy="20" r="20" fill="url(#gradient)"/>
+  
+  <!-- Dollar Sign with Modern Design -->
+  <path d="M20 8C20.5523 8 21 8.44772 21 9V10.0518C23.3394 10.2843 25.25 11.8094 25.7803 13.9297C25.9238 14.4678 25.6084 15.0166 25.0703 15.1601C24.5322 15.3036 23.9834 14.9882 23.8399 14.4501C23.4893 13.0858 22.2552 12.0938 20.5 12.0938C18.3934 12.0938 17 13.2466 17 14.5C17 15.7534 18.3934 16.9062 20.5 16.9062C23.7614 16.9062 26 18.7466 26 21C26 23.1206 24.3394 24.7157 22 24.9482V26C22 26.5523 21.5523 27 21 27C20.4477 27 20 26.5523 20 26V24.9482C17.6606 24.7157 15.75 23.1906 15.2197 21.0703C15.0762 20.5322 15.3916 19.9834 15.9297 19.8399C16.4678 19.6964 17.0166 20.0118 17.1601 20.5499C17.5107 21.9142 18.7448 22.9062 20.5 22.9062C22.6066 22.9062 24 21.7534 24 20.5C24 19.2466 22.6066 18.0938 20.5 18.0938C17.2386 18.0938 15 16.2534 15 14C15 11.8794 16.6606 10.2843 19 10.0518V9C19 8.44772 19.4477 8 20 8Z" fill="white"/>
+  
+  <!-- Upward Arrow/Growth Indicator -->
+  <path d="M28 15L31 12L28 9" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31 12H27C25.3431 12 24 13.3431 24 15V16" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+  
+  <!-- Gradient Definition -->
+  <defs>
+    <linearGradient id="gradient" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#5B21B6"/>
+    </linearGradient>
+  </defs>
+</svg>
